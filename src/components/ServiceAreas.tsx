@@ -14,7 +14,7 @@ const CITIES = [
 
 const ServiceAreas = () => {
   return (
-    <section className="py-20 bg-gray-50 border-t border-b border-gray-100">
+    <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -26,7 +26,7 @@ const ServiceAreas = () => {
             Proudly Serving Greater Kansas City
           </h2>
           <p className="mt-3 text-base sm:text-lg text-gray-600">
-            Dedicated residential cleaning across Johnson County and surrounding communities.
+            Dedicated residential cleaning across Johnson County and surrounding KC Metro communities.
           </p>
         </div>
 
@@ -34,32 +34,18 @@ const ServiceAreas = () => {
           {CITIES.map((city, idx) => (
             <div 
               key={idx}
-              className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm hover:border-blue-300 transition-all text-center flex flex-col items-center justify-center"
+              className="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center justify-center"
             >
               <div className="h-10 w-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-gray-900 text-base">{city.name}</h3>
-              <p className="text-xs text-gray-500 mt-1">{city.zip}</p>
+              <p className="text-xs text-gray-600 mt-1">{city.zip}</p>
             </div>
           ))}
         </div>
 
-        {/* ZIP Code Strip like annacleans */}
-        <div className="mt-10 bg-white rounded-2xl p-6 border border-gray-200 text-center shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
-            Priority Johnson County & Kansas City ZIP Codes
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {['66213', '66212', '66208', '66209', '66206', '66211', '66215', '66219', '66216', '66062', '66061', '64114', '64113'].map((zip) => (
-              <span key={zip} className="px-3 py-1 bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 text-xs font-mono font-semibold rounded-lg border border-gray-200 transition-colors">
-                {zip}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-8 text-center flex flex-wrap items-center justify-center gap-6 text-sm text-gray-600">
+        <div className="mt-10 text-center flex flex-wrap items-center justify-center gap-6 text-sm text-gray-600">
           <div className="flex items-center">
             <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
             <span>Free travel within service radius</span>

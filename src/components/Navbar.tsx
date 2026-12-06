@@ -45,7 +45,7 @@ const Navbar = () => {
               alt="Ana Clean Service" 
               className="h-10 w-10 rounded-full object-cover border-2 border-white/80 shadow-md bg-white"
             />
-            <span className={`text-xl sm:text-2xl font-black tracking-tight ${scrolled ? 'text-blue-600' : 'text-white drop-shadow-md'}`}>
+            <span className={`text-lg sm:text-2xl font-black tracking-tight ${scrolled ? 'text-blue-600' : 'text-white drop-shadow-md'}`}>
               Ana Clean Service
             </span>
           </a>
@@ -56,8 +56,8 @@ const Navbar = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-semibold transition-colors hover:text-blue-400 ${
-                  scrolled ? 'text-gray-700' : 'text-white drop-shadow-sm'
+                className={`text-sm font-semibold transition-colors ${
+                  scrolled ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-blue-200 drop-shadow-sm'
                 }`}
               >
                 {link.name}
@@ -72,7 +72,7 @@ const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ana Clean Service on Instagram"
-              className={`inline-flex items-center justify-center p-2 rounded-xl transition-all ${
+              className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 rounded-xl transition-all ${
                 scrolled 
                 ? 'text-gray-700 hover:text-pink-600 bg-gray-100 hover:bg-pink-50' 
                 : 'text-white bg-white/15 hover:bg-white/25 hover:text-pink-300 backdrop-blur-sm'
@@ -83,7 +83,7 @@ const Navbar = () => {
 
             <a
               href="tel:9137317373"
-              className={`inline-flex items-center px-3.5 py-2 text-sm font-bold rounded-xl transition-all ${
+              className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3.5 py-2.5 text-sm font-bold rounded-xl transition-all ${
                 scrolled 
                 ? 'text-gray-700 hover:text-blue-600 bg-gray-100 hover:bg-gray-200' 
                 : 'text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm'
@@ -95,7 +95,7 @@ const Navbar = () => {
             
             <a
               href="#contact"
-              className="inline-flex items-center px-4 py-2 text-sm font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-4 py-2.5 text-sm font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
             >
               <Sparkles className="w-3.5 h-3.5 mr-1.5" />
               Get Free Quote
@@ -103,21 +103,24 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center gap-2">
             <a
               href="tel:9137317373"
-              className={`md:hidden inline-flex items-center p-2 rounded-lg ${
-                scrolled ? 'bg-blue-50 text-blue-600' : 'bg-white/20 text-white'
+              aria-label="Call Ana at (913) 731-7373"
+              className={`md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 rounded-lg ${
+                scrolled ? 'bg-blue-50 text-blue-600 hover:bg-blue-100' : 'bg-white/20 text-white hover:bg-white/30'
               }`}
             >
-              <Phone className="w-4 h-4" />
+              <Phone className="w-5 h-5" />
             </a>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`inline-flex items-center justify-center p-2 rounded-lg ${
-                scrolled ? 'text-gray-700' : 'text-white'
-              } hover:text-blue-400 focus:outline-none`}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-lg transition-colors ${
+                scrolled ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-blue-200'
+              } focus:outline-none`}
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -127,32 +130,32 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Menu Dropdown */}
-      <div className={`lg:hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[30rem] opacity-100 bg-white border-b shadow-xl' : 'max-h-0 opacity-0 overflow-hidden'}`}>
-        <div className="px-4 pt-3 pb-6 space-y-2">
+      <div className={`lg:hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[85vh] overflow-y-auto opacity-100 bg-white border-b shadow-xl' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+        <div className="px-4 pt-3 pb-6 space-y-1.5">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-xl text-base font-semibold text-gray-800 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+              className="flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-base font-semibold text-gray-800 hover:text-blue-600 hover:bg-blue-50 transition-colors"
             >
               {link.name}
             </a>
           ))}
           
-          <div className="pt-4 border-t border-gray-100 space-y-2">
+          <div className="pt-4 border-t border-gray-100 space-y-2.5">
             <a
               href="#contact"
               onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center px-4 py-3 bg-blue-600 text-white font-bold rounded-xl text-sm shadow"
+              className="w-full min-h-[44px] inline-flex items-center justify-center px-4 py-3 bg-blue-600 text-white font-bold rounded-xl text-sm shadow"
             >
               <Sparkles className="w-4 h-4 mr-2" />
-              Get Free Estimate
+              Get Free Quote
             </a>
             
             <a
               href="tel:9137317373"
-              className="w-full inline-flex items-center justify-center px-4 py-3 bg-gray-100 text-gray-800 font-bold rounded-xl text-sm hover:bg-gray-200 transition-colors"
+              className="w-full min-h-[44px] inline-flex items-center justify-center px-4 py-3 bg-gray-100 text-gray-800 font-bold rounded-xl text-sm hover:bg-gray-200 transition-colors"
             >
               <Phone className="w-4 h-4 mr-2 text-blue-600" />
               Call / Text: (913) 731-7373
@@ -162,7 +165,7 @@ const Navbar = () => {
               href="https://instagram.com/anna_cleanser"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center px-4 py-3 bg-pink-50 text-pink-700 font-bold rounded-xl text-sm border border-pink-200 hover:bg-pink-100 transition-colors"
+              className="w-full min-h-[44px] inline-flex items-center justify-center px-4 py-3 bg-pink-50 text-pink-700 font-bold rounded-xl text-sm border border-pink-200 hover:bg-pink-100 transition-colors"
             >
               <InstagramIcon className="w-4 h-4 mr-2" />
               Follow on Instagram (@anna_cleanser)

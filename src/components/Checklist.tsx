@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Sparkles, Home, Layers } from 'lucide-react';
+import { Check, Sparkles, Layers } from 'lucide-react';
 
 const ROOMS = [
   {
@@ -95,27 +95,27 @@ const Checklist = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold mb-3">
             <Layers className="w-3.5 h-3.5" />
-            <span>Room-by-Room Transparency</span>
+            <span>Room-by-room transparency</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-            What's Included in Your Clean
+            What&apos;s Included in Your Clean
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-600">
             Compare our Standard Maintenance Clean vs. our Comprehensive Deep Clean checklist.
           </p>
 
           {/* Room Selector Tabs */}
-          <div className="mt-8 inline-flex p-1.5 bg-gray-100 rounded-2xl flex-wrap justify-center gap-1">
+          <div className="mt-8 inline-flex p-1.5 bg-gray-100 rounded-2xl flex-wrap justify-center gap-2">
             {ROOMS.map((room) => (
               <button
                 key={room.id}
                 onClick={() => setActiveRoom(room.id)}
-                className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                className={`min-h-[44px] px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   activeRoom === room.id
                     ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900'
+                    : 'text-gray-700 hover:text-gray-900'
                 }`}
               >
                 {room.name}
@@ -128,13 +128,13 @@ const Checklist = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           
           {/* Standard Clean Box */}
-          <div className="bg-gray-50 rounded-3xl p-8 border border-gray-200 flex flex-col justify-between">
+          <div className="bg-gray-50 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                <span className="text-xs font-semibold text-gray-600">
                   Maintenance
                 </span>
-                <span className="text-xs bg-gray-200 text-gray-700 font-semibold px-2.5 py-1 rounded-full">
+                <span className="text-xs bg-gray-200 text-gray-800 font-semibold px-2.5 py-1 rounded-full">
                   Weekly / Bi-Weekly
                 </span>
               </div>
@@ -158,25 +158,22 @@ const Checklist = () => {
             <div className="mt-8 pt-6 border-t border-gray-200 text-center">
               <a
                 href="#contact-standard"
-                className="inline-flex w-full items-center justify-center px-6 py-3 rounded-xl border-2 border-gray-300 font-bold text-gray-800 hover:bg-gray-200 transition-colors text-sm"
+                className="inline-flex w-full min-h-[44px] items-center justify-center px-6 py-3 rounded-xl border border-gray-300 font-bold text-gray-800 hover:bg-gray-200 transition-colors text-sm"
               >
-                Calculate Standard Clean Below ↓
+                Quote Standard
               </a>
             </div>
           </div>
 
           {/* Deep Clean Box */}
-          <div className="bg-blue-50/50 rounded-3xl p-8 border-2 border-blue-500 flex flex-col justify-between shadow-lg relative">
-            <div className="absolute -top-3.5 right-6 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
-              Recommended for 1st Clean
+          <div className="bg-blue-50/50 rounded-3xl p-6 sm:p-8 border border-blue-200 flex flex-col justify-between shadow-lg relative">
+            <div className="absolute -top-3.5 right-6 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              Recommended for 1st clean
             </div>
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                  Deep Transformation
-                </span>
-                <span className="text-xs bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-full">
-                  Top-to-Bottom
+                <span className="text-xs font-semibold text-blue-700">
+                  Deep transformation
                 </span>
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-2">Deep Clean Refresh</h3>
@@ -205,9 +202,9 @@ const Checklist = () => {
             <div className="mt-8 pt-6 border-t border-blue-200 text-center">
               <a
                 href="#contact-deep"
-                className="inline-flex w-full items-center justify-center px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-colors text-sm shadow-md"
+                className="inline-flex w-full min-h-[44px] items-center justify-center px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-colors text-sm shadow-md"
               >
-                Calculate Deep Clean Below ↓
+                Quote Deep Clean
               </a>
             </div>
           </div>

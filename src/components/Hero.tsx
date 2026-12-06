@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle, Star, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -19,19 +19,8 @@ const Hero = () => {
         <div className="max-w-3xl">
           
           {/* Trust Badge Top */}
-          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 backdrop-blur-md text-blue-200 text-xs sm:text-sm font-semibold mb-6">
-            <span className="text-emerald-300 font-bold flex items-center">
-              🏆 2025 Nextdoor Neighborhood Favorite
-            </span>
-            <span className="text-blue-300">•</span>
-            <div className="flex text-amber-400">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={14} fill="currentColor" />
-              ))}
-            </div>
-            <span className="text-white font-bold">5.0 Star</span>
-            <span className="text-blue-300">•</span>
-            <span>Overland Park & Greater KC</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 backdrop-blur-md text-white text-xs sm:text-sm font-semibold mb-6">
+            <span>🏆 2025 Nextdoor Favorite • 5.0 ★</span>
           </div>
 
           {/* Headline */}
@@ -43,8 +32,8 @@ const Hero = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg sm:text-xl text-blue-100/90 mb-8 max-w-2xl leading-relaxed">
-            Experience the peace of mind that comes from a spotless home. Ana personally cleans and inspects every residence with hospital-grade thoroughness and gentle, eco-friendly care.
+          <p className="text-lg sm:text-xl text-blue-100/95 mb-8 max-w-prose leading-relaxed">
+            Owner-cleaned and inspected homes across Greater Kansas City with gentle, eco-friendly care.
           </p>
 
           {/* Call to Actions */}
@@ -67,18 +56,18 @@ const Hero = () => {
           </div>
           
           {/* Three Key Trust Badges */}
-          <div className="grid grid-cols-3 gap-4 pt-8 border-t border-white/15 max-w-xl text-white">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-8 border-t border-white/15 max-w-xl text-white">
             <div className="flex flex-col">
               <span className="text-2xl sm:text-3xl font-black text-white">100%</span>
-              <span className="text-xs sm:text-sm text-blue-200 font-medium">Satisfaction Guarantee</span>
+              <span className="text-xs sm:text-sm text-blue-100 font-medium">Satisfaction Guarantee</span>
             </div>
-            <div className="flex flex-col border-l border-white/20 pl-4">
+            <div className="flex flex-col border-l border-white/20 pl-3 sm:pl-4">
               <span className="text-2xl sm:text-3xl font-black text-white">Zero</span>
-              <span className="text-xs sm:text-sm text-blue-200 font-medium">Contracts or Fees</span>
+              <span className="text-xs sm:text-sm text-blue-100 font-medium">Contracts or Fees</span>
             </div>
-            <div className="flex flex-col border-l border-white/20 pl-4">
+            <div className="flex flex-col border-l border-white/20 pl-3 sm:pl-4">
               <span className="text-2xl sm:text-3xl font-black text-white">Owner</span>
-              <span className="text-xs sm:text-sm text-blue-200 font-medium">Cleaned & Inspected</span>
+              <span className="text-xs sm:text-sm text-blue-100 font-medium">Cleaned & Inspected</span>
             </div>
           </div>
 

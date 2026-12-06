@@ -15,66 +15,60 @@ const SHOWCASE_ITEMS = [
   {
     id: 1,
     image: '/gallery/nextdoor/post2.jpeg',
-    title: 'Gleaming Kitchen & Countertop Reset',
+    title: 'Gleaming Kitchen Reset',
     category: 'Kitchen',
-    detail: 'Sanitized granite/quartz, degreased stovetop, polished backsplash & fixtures',
+    detail: 'Sanitized granite, degreased stovetop, and polished fixtures.',
     badge: 'Nextdoor Featured',
   },
   {
     id: 2,
     image: '/gallery/curated/IMG_0313.jpg',
-    title: 'Open-Concept Living & Dining Refresh',
+    title: 'Living & Dining Refresh',
     category: 'Living Area',
-    detail: 'Detailed dusting, hand-cleaned baseboards, and pristine natural-light surfaces',
-    badge: 'Ana Inspected',
+    detail: 'Detailed dusting, wiped baseboards, and spotless surfaces.',
   },
   {
     id: 3,
     image: '/gallery/curated/IMG_0316.jpg',
-    title: 'Pristine Bathroom Tile & Vanity',
+    title: 'Bathroom Tile & Vanity',
     category: 'Bathroom',
-    detail: 'Streak-free mirrors, sanitized sinks, soap-scum elimination & polished chrome',
-    badge: 'Ana Inspected',
+    detail: 'Streak-free mirrors, sanitized sinks, and polished chrome.',
   },
   {
     id: 4,
     image: '/gallery/curated/IMG_0595.jpg',
-    title: 'Immaculate Hardwood & Living Area',
+    title: 'Hardwood Floor Shine',
     category: 'Floors',
-    detail: 'HEPA vacuumed and streak-free damp mopped hardwood for a deep, healthy shine',
-    badge: 'Ana Inspected',
+    detail: 'HEPA vacuumed and damp-mopped for a streak-free shine.',
   },
   {
     id: 5,
     image: '/gallery/nextdoor/post3.jpg',
-    title: 'Cozy Family Room Deep Detail',
+    title: 'Family Room Detail',
     category: 'Living Area',
-    detail: 'Under-cushion vacuuming, lint removal, window sills & dust-free shelving',
+    detail: 'Under-cushion vacuuming, window sills, and dust-free shelves.',
     badge: 'Nextdoor Featured',
   },
   {
     id: 6,
     image: '/gallery/curated/IMG_0600.jpg',
-    title: 'Sunlit Kitchen Island & Cabinetry',
+    title: 'Sunlit Kitchen Island',
     category: 'Kitchen',
-    detail: 'Wiped cabinet faces, polished stainless steel range, and sanitized countertops',
-    badge: 'Ana Inspected',
+    detail: 'Wiped cabinet faces, polished stainless steel, and clean counters.',
   },
   {
     id: 7,
     image: '/gallery/curated/IMG_0317.jpg',
-    title: 'Master Suite Sanity & Bedroom Reset',
+    title: 'Master Bedroom Reset',
     category: 'Bedrooms',
-    detail: 'Crisp bed presentation, furniture polish, vacuumed corners & fresh air feeling',
-    badge: 'Ana Inspected',
+    detail: 'Crisp bed presentation, polished furniture, and vacuumed corners.',
   },
   {
     id: 8,
     image: '/gallery/curated/IMG_0598.jpg',
-    title: 'Great Room & Hardwood Transition',
+    title: 'Great Room Hardwood',
     category: 'Floors',
-    detail: 'Precision vacuum edging, baseboards wiped clean, zero residue left behind',
-    badge: 'Ana Inspected',
+    detail: 'Precision vacuum edging, wiped baseboards, and zero residue.',
   },
 ];
 
@@ -111,7 +105,7 @@ const Gallery = () => {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                className={`min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   activeCategory === cat
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
@@ -139,15 +133,16 @@ const Gallery = () => {
                   loading="lazy"
                 />
                 {/* Category Pill */}
-                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-blue-900 font-bold text-[11px] px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-blue-900 font-bold text-xs px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-blue-600" />
                   <span>{item.category}</span>
                 </div>
-                {/* Verified Clean Badge */}
-                <div className="absolute top-3 right-3 bg-emerald-600/90 backdrop-blur-md text-white font-bold text-[11px] px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>{item.badge}</span>
-                </div>
+                {item.badge && (
+                  <div className="absolute top-3 right-3 bg-emerald-600/95 backdrop-blur-md text-white font-bold text-xs px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>{item.badge}</span>
+                  </div>
+                )}
               </div>
 
               {/* Card Content */}
@@ -156,7 +151,7 @@ const Gallery = () => {
                   <h3 className="font-extrabold text-gray-900 text-base mb-1.5 group-hover:text-blue-600 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 text-xs leading-relaxed">
+                  <p className="text-gray-600 text-sm leading-relaxed">
                     {item.detail}
                   </p>
                 </div>
@@ -173,8 +168,8 @@ const Gallery = () => {
             </div>
             <div>
               <h4 className="font-extrabold text-gray-900 text-base">Follow Ana on Instagram</h4>
-              <p className="text-gray-600 text-xs sm:text-sm mt-0.5">
-                Catch recent Kansas City home transformations, before-and-after reels, and weekly cleaning tips.
+              <p className="text-gray-600 text-sm mt-0.5">
+                Recent Kansas City transformations, reels, and weekly cleaning tips.
               </p>
             </div>
           </div>
@@ -182,7 +177,7 @@ const Gallery = () => {
             href="https://instagram.com/anna_cleanser"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm flex-shrink-0"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-sm transition-all shadow-sm flex-shrink-0"
           >
             <InstagramIcon className="w-4 h-4 mr-2" />
             <span>@anna_cleanser</span>
@@ -190,24 +185,12 @@ const Gallery = () => {
           </a>
         </div>
 
-        {/* Quality Guarantee Banner */}
-        <div className="mt-8 bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-6">
-          <div className="flex items-center gap-4">
-            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-bold text-gray-900 text-base sm:text-lg">100% Owner-Inspected Guarantee</h4>
-              <p className="text-gray-600 text-xs sm:text-sm mt-0.5">
-                Ana personally cleans or inspects every home to ensure nothing is overlooked.
-              </p>
-            </div>
-          </div>
+        <div className="mt-8 text-center">
           <a
             href="#contact"
-            className="inline-flex items-center justify-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition-colors shadow-sm flex-shrink-0"
+            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base rounded-xl transition-colors shadow-sm"
           >
-            Calculate Your Home's Clean ↓
+            Get Free Quote
           </a>
         </div>
 

@@ -4,25 +4,25 @@ import { Home, Zap, ArrowLeftRight, Layout, Check } from 'lucide-react';
 const services = [
   {
     title: 'Standard Residential Cleaning',
-    description: 'Perfect for maintaining a consistently clean home. Includes dusting, vacuuming, mopping, and surface sanitization.',
+    description: 'Consistent dusting, vacuuming, mopping, and surface sanitization.',
     icon: Home,
     features: ['Dusting all surfaces', 'Floor vacuuming & mopping', 'Kitchen & Bathroom sanitizing', 'Trash removal'],
   },
   {
     title: 'Deep Cleaning',
-    description: 'A comprehensive top-to-bottom refresh. We tackle the hidden dirt and grime in hard-to-reach places.',
+    description: 'Top-to-bottom refresh tackling built-up grime in hard-to-reach spots.',
     icon: Zap,
     features: ['Baseboards & trim', 'Inside window sills', 'Deep appliance cleaning', 'Cabinet exteriors'],
   },
   {
     title: 'Move-In / Move-Out',
-    description: 'Designed to get a home ready for its next chapter. We ensure the space is spotless and welcoming.',
+    description: 'Spotless vacancy cleaning to prepare homes for new residents.',
     icon: ArrowLeftRight,
     features: ['Full interior cleaning', 'Inside cabinets & drawers', 'Inside oven & fridge', 'Detailed floor care'],
   },
   {
     title: 'Space Organization',
-    description: 'Helping you declutter and optimize your living spaces for better functionality and peace of mind.',
+    description: 'Hands-on decluttering and smart storage for calmer living spaces.',
     icon: Layout,
     features: ['Closet organization', 'Pantry sorting', 'Decluttering advice', 'Systematic storage solutions'],
   },
@@ -57,7 +57,7 @@ const Services = () => {
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {service.features.map((feature, fIndex) => (
-                  <li key={fIndex} className="flex items-center text-sm text-gray-500">
+                  <li key={fIndex} className="flex items-center text-sm text-gray-600">
                     <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
                     {feature}
                   </li>
@@ -75,7 +75,7 @@ const Services = () => {
             </div>
             <a
               href="#checklist"
-              className="mt-4 md:mt-0 inline-flex items-center justify-center px-6 py-2.5 bg-blue-50 text-blue-700 font-bold text-sm rounded-xl hover:bg-blue-100 transition-colors border border-blue-200 flex-shrink-0"
+              className="mt-4 md:mt-0 inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-blue-50 text-blue-700 font-bold text-sm rounded-xl hover:bg-blue-100 transition-colors border border-blue-200 flex-shrink-0"
             >
               View Room Checklist ↓
             </a>

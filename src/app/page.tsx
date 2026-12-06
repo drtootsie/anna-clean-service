@@ -13,7 +13,7 @@ import FloatingCallBar from '@/components/FloatingCallBar';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white pb-16 md:pb-0">
+    <main className="min-h-screen bg-white">
       <Navbar />
       <Hero />
       <About />
