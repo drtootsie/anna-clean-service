@@ -14,18 +14,17 @@ const CITIES = [
 
 const ServiceAreas = () => {
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-3">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>Local & Neighborhood-Focused</span>
-          </div>
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+          <p className="text-blue-600 font-semibold tracking-wider uppercase text-xs mb-2">
+            Local & Neighborhood-Focused
+          </p>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Proudly Serving Greater Kansas City
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-gray-600">
+          <p className="mt-3 text-base sm:text-lg text-slate-600">
             Dedicated residential cleaning across Johnson County and surrounding KC Metro communities.
           </p>
         </div>
@@ -34,13 +33,13 @@ const ServiceAreas = () => {
           {CITIES.map((city, idx) => (
             <div 
               key={idx}
-              className="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center justify-center"
+              className="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-blue-200 transition-colors text-center flex flex-col items-center justify-center"
             >
               <div className="h-10 w-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-gray-900 text-base">{city.name}</h3>
-              <p className="text-xs text-gray-600 mt-1">{city.zip}</p>
+              <h3 className="font-bold text-slate-900 text-base">{city.name}</h3>
+              <p className="text-xs text-slate-600 mt-1">{city.zip}</p>
             </div>
           ))}
         </div>

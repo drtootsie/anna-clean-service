@@ -1,13 +1,13 @@
 import React from 'react';
-import { ShieldCheck, Clock, Sparkles, HeartHandshake } from 'lucide-react';
+import { ShieldCheck, Clock, HeartHandshake } from 'lucide-react';
 
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-white">
+    <section id="about" className="py-20 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
           <div className="relative">
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-lg ring-1 ring-slate-200/80">
               <img 
                 src="/gallery/nextdoor/post1.jpeg" 
                 alt="Ana Clean Service real home cleaning"
@@ -16,12 +16,11 @@ const About = () => {
             </div>
           </div>
           
-          <div className="mt-12 lg:mt-0">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Experience the Difference</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <div className="mt-10 lg:mt-0">
+            <p className="text-blue-600 font-semibold tracking-wider uppercase text-xs mb-2">
+              Experience the Difference
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               A Trusted Partner for a Fresh, Pristine Home
             </h2>
             <p className="mt-6 max-w-prose text-base sm:text-lg text-gray-600 leading-relaxed">

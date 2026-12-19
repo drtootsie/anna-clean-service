@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState } from 'react';
 import { 
   Send, 
   CheckCircle2, 
-  Sparkles, 
   Check, 
   MessageSquare,
   ChevronDown
@@ -53,7 +52,6 @@ const FREQUENCIES = [
 ];
 
 const ContactForm = () => {
-  const formId = useId();
   const [service, setService] = useState('deep');
   const [bedrooms, setBedrooms] = useState('3');
   const [bathrooms, setBathrooms] = useState('2');
@@ -84,7 +82,6 @@ const ContactForm = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
 
   const toggleAddon = (id: string) => {
     setSelectedAddons(prev => 
@@ -112,7 +109,6 @@ const ContactForm = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setErrorMessage('');
     
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "301830f0-194f-4d2e-915a-6122ab4e8078";
     const summary = getSummaryText();
@@ -164,7 +160,7 @@ const ContactForm = () => {
   const smsUrl = `sms:9137317373?&body=${encodeURIComponent(getSummaryText())}`;
 
   return (
-    <section id="contact" className="py-24 bg-gradient-to-b from-white to-blue-50/50 relative scroll-mt-20">
+    <section id="contact" className="py-20 lg:py-24 bg-gradient-to-b from-white to-slate-50 relative scroll-mt-20">
       <div id="contact-standard" className="absolute -top-20" />
       <div id="contact-deep" className="absolute -top-20" />
       <div id="contact-move" className="absolute -top-20" />
@@ -172,15 +168,14 @@ const ContactForm = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Instant Custom Estimate</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <p className="text-blue-600 font-semibold tracking-wider uppercase text-xs mb-2">
+            Instant Custom Estimate
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Book Your Free Estimate
           </h2>
-          <p className="mt-4 text-lg text-gray-600">
+          <p className="mt-4 text-base sm:text-lg text-slate-600">
             Tell us about your home. Ana will review your layout and send a tailored quote with guaranteed pricing within 1-2 hours.
           </p>
         </div>
@@ -188,7 +183,7 @@ const ContactForm = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Main Booking Builder Form */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-10 shadow-xl border border-gray-100">
+          <div className="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-8 lg:p-10 shadow-sm border border-slate-200/80">
             {isSubmitted ? (
               <div className="py-12 px-4 text-center">
                 <div className="h-20 w-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
@@ -527,10 +522,10 @@ const ContactForm = () => {
           </div>
 
           {/* Right Sidebar: Live Estimate Summary */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
             
             {/* Live Summary Card */}
-            <div className="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
               <h3 className="text-base font-bold text-gray-900 mb-4 pb-3 border-b border-gray-100 flex items-center justify-between">
                 <span>Estimate Summary</span>
                 <span className="text-xs text-blue-600 bg-blue-50 font-semibold px-2.5 py-1 rounded-full">
@@ -572,7 +567,7 @@ const ContactForm = () => {
                 )}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-gray-100 bg-blue-50/60 -mx-6 -mb-6 p-6 rounded-b-3xl">
+              <div className="mt-6 pt-4 border-t border-slate-100 bg-blue-50/50 -mx-6 -mb-6 p-6 rounded-b-2xl">
                 <div className="flex items-center text-blue-800 text-xs font-semibold mb-1">
                   <CheckCircle2 className="w-4 h-4 mr-1 text-green-600" />
                   Free In-Home or Virtual Walkthrough

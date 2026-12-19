@@ -1,25 +1,9 @@
 import React from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
+import { InstagramIcon, NextdoorIcon } from './Icons';
 
 const NEXTDOOR_URL = "https://nextdoor.com/page/house-cleaning-kansas-city-ks-2?init_source=search&query=anna+clean+service&referrer=nextdoor";
 const INSTAGRAM_URL = "https://instagram.com/anna_cleanser";
-
-const InstagramIcon = ({ size = 20 }: { size?: number }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round"
-  >
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-  </svg>
-);
 
 const Footer = () => {
   return (
@@ -41,7 +25,7 @@ const Footer = () => {
                 aria-label="Follow Ana Clean Service on Instagram"
                 className="h-11 w-11 bg-gray-800 hover:bg-pink-600 rounded-xl flex items-center justify-center transition-colors text-white"
               >
-                <InstagramIcon size={20} />
+                <InstagramIcon className="w-5 h-5" />
               </a>
               <a 
                 href={NEXTDOOR_URL}
@@ -50,11 +34,7 @@ const Footer = () => {
                 title="Nextdoor Neighborhood Favorite"
                 className="h-11 px-4 bg-gray-800 hover:bg-emerald-600 rounded-xl flex items-center space-x-2 transition-colors text-white text-xs font-bold"
               >
-                <img 
-                  src="https://img.icons8.com/color/48/000000/nextdoor.png" 
-                  alt="Nextdoor" 
-                  className="w-4 h-4" 
-                />
+                <NextdoorIcon className="w-4 h-4 text-emerald-400" />
                 <span>Nextdoor Fave</span>
               </a>
             </div>
@@ -62,7 +42,7 @@ const Footer = () => {
           
           <div>
             <h4 className="text-xs font-bold mb-4 text-white uppercase tracking-wider">Explore</h4>
-            <ul className="space-y-0.5 text-sm text-gray-400">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-sm text-gray-400">
               <li><a href="#" className="py-2 min-h-[44px] inline-flex items-center hover:text-blue-400 transition-colors">Home</a></li>
               <li><a href="#about" className="py-2 min-h-[44px] inline-flex items-center hover:text-blue-400 transition-colors">About Us</a></li>
               <li><a href="#services" className="py-2 min-h-[44px] inline-flex items-center hover:text-blue-400 transition-colors">Services</a></li>

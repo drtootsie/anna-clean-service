@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, HelpCircle, PhoneCall } from 'lucide-react';
+import { ChevronDown, PhoneCall } from 'lucide-react';
 
 const FAQS = [
   {
@@ -30,23 +30,22 @@ const FAQS = [
 
 const FAQ = () => {
   return (
-    <section id="faq" className="py-24 bg-white">
+    <section id="faq" className="py-20 lg:py-24 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-3">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Got Questions?</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+        <div className="text-center mb-14">
+          <p className="text-blue-600 font-semibold tracking-wider uppercase text-xs mb-2">
+            Got Questions?
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-gray-600">
+          <p className="mt-4 text-base sm:text-lg text-slate-600">
             Everything you need to know about our home cleaning services, scheduling, and guarantee.
           </p>
         </div>
 
-        <div className="bg-gray-50/70 rounded-3xl divide-y divide-gray-200/80 overflow-hidden shadow-sm">
+        <div className="bg-slate-50 rounded-2xl border border-slate-200/80 divide-y divide-slate-200/80 overflow-hidden">
           {FAQS.map((faq, index) => (
             <details
               key={index}
